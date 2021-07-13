@@ -3,22 +3,22 @@
  *
  *  @author     Akifumi (Tedd) OKANO, NXP Semiconductors
  *  @version    0.1
- *  @date       13-Jul-2021
+ *  @date       13-July-2021
  *
- *  SC18IS606 is a 
- *  http://www.nxp.com/
+ *  SC18IS606 is an "I2C-bus to SPI bridge"
+ *  http://www.nxp.com/ (product infomation page will be updated later)
  */
 
 #include    "mbed.h"
 #include    "SC18IS606.h"
 
-SC18IS606::SC18IS606( PinName sda, PinName sdl, char i2c_address )
-    : i2c_p( new I2C( sda, sdl ) ), i2c( *i2c_p ), device_address( i2c_address )
+SC18IS606::SC18IS606( PinName sda, PinName scl, char i2c_address )
+    : i2c_p( new I2C( sda, scl ) ), i2c( *i2c_p ), device_address( i2c_address )
 {
     init();
 }
 
-SC18IS606::SC18IS606( I2C &i2c_, i2c_address )
+SC18IS606::SC18IS606( I2C &i2c_, char i2c_address )
     : i2c_p( NULL ), i2c( i2c_ ), device_address( i2c_address )
 {
     init();
@@ -32,13 +32,13 @@ SC18IS606::~SC18IS606()
 
 int SC18IS606::init( void )
 {
-    //  dummy
+    return 0;   //  dummy
 }
 
 
 int SC18IS606::transfer( char *send_data_ptr, char *receive_data_ptr, int length )
 {
-    char    *p
+    char    *p;
     p   = new char[ length + 1 ];
     
     *p  = SPI_read_and_write;
@@ -60,5 +60,13 @@ int SC18IS606::config( FunctionID fid, char data )
     s[ 1 ]  = data;
     i2c.write( device_address, s, sizeof( s ) );
     
+    return 0;   //  dummy
+}
+
+int SC18IS606::clear_interrupt( void )
+{
+    char    c   = Clear_Interrupt;
+    i2c.write( device_address, &c, sizeof( c ) );    
+
     return 0;   //  dummy
 }
