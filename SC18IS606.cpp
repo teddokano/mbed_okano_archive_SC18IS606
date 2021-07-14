@@ -35,23 +35,26 @@ int SC18IS606::init( void )
     return 0;   //  dummy
 }
 
-
-int SC18IS606::transfer( char *send_data_ptr, char *receive_data_ptr, int length )
+int SC18IS606::transfer( int slave_select_num, char *send_data_ptr, int length )
 {
     char    *p;
     p   = new char[ length + 1 ];
     
-    *p  = SPI_read_and_write;
+    *p  = SPI_read_and_write | (0x1 << slave_select_num);
     memcpy( p + 1, send_data_ptr, length );
     i2c.write( device_address, p, length + 1 );
     delete[]    p;
-    
+
+    return 0;   //  dummy
+}
+
+int SC18IS606::read_buffer( char *receive_data_ptr, int length )
+{
     if ( receive_data_ptr )
         i2c.read( device_address, receive_data_ptr, length );
     
     return 0;   //  dummy
 }
-
 
 int SC18IS606::config( FunctionID fid, char data )
 {
@@ -70,3 +73,12 @@ int SC18IS606::clear_interrupt( void )
 
     return 0;   //  dummy
 }
+
+#if 0
+void SC18IS606::wait_transfer_done( void )
+{
+    char    func_id = 0x01;
+    while ( i2c.write( device_address, &func_id, 1 ) )
+        ;
+}
+#endif

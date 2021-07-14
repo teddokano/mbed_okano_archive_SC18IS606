@@ -58,14 +58,28 @@ public:
      */
     ~SC18IS606();
 
-    /** Transfer (send and receive) data
+    /** Transfer (send data)
      *
-     *  @param send_ptr     Send_data_ptr
-     *  @param receive_ptr  Receive_data_ptr
-     *  @param length       Length of data array
-     *  @return             dummy
+     *  @param slave_select_num SPI slave select number (0 ~ 2)
+     *  @param send_ptr         Send_data_ptr
+     *  @param length           Length of data array
+     *  @return                 dummy
      */
-    int transfer( char *send_data_ptr, char *receive_data_ptr, int length );
+    int transfer( int slave_select_num, char *send_data_ptr, int length );
+
+    /** Read buffer (reading out received data from buffer)
+     *
+     *  @param receive_ptr      Receive_data_ptr
+     *  @param length           Length of data array
+     *  @return                 dummy
+     */
+    int read_buffer( char *receive_data_ptr, int length );
+
+#if 0
+    /** Wait transfer done (using polling method)
+     */
+    void wait_transfer_done( void );
+#endif
 
     /** Set congiguration
      *
