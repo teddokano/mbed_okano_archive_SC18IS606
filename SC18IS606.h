@@ -75,12 +75,6 @@ public:
      */
     int read_buffer( char *receive_data_ptr, int length );
 
-#if 0
-    /** Wait transfer done (using polling method)
-     */
-    void wait_transfer_done( void );
-#endif
-
     /** Set congiguration
      *
      *  @param data     Donfig data byte

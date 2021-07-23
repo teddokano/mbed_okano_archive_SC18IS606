@@ -73,12 +73,3 @@ int SC18IS606::clear_interrupt( void )
 
     return 0;   //  dummy
 }
-
-#if 0
-void SC18IS606::wait_transfer_done( void )
-{
-    char    func_id = 0x01;
-    while ( i2c.write( device_address, &func_id, 1 ) )
-        ;
-}
-#endif
