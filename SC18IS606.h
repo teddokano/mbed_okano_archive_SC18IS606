@@ -58,6 +58,11 @@ public:
      */
     ~SC18IS606();
 
+    void install_wait_func( void (*block)( void ) )
+    {
+        wait_transfer_completion    = block;
+        }
+
     /** Transfer (send data)
      *
      *  @param slave_select_num SPI slave select number (0 ~ 2)
@@ -94,11 +99,12 @@ private:
         DEFAULT_I2C_SLAVE_ADDRESS   = 0x50
     };
 
-    int     init( void );
+    int     init( void);
 
     I2C     *i2c_p;
     I2C     &i2c;
     char    device_address;
+    void    (*wait_transfer_completion)( void );
 };
 
 #endif  // end of "#ifndef MBED_SC18IS606"

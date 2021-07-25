@@ -32,6 +32,9 @@ SC18IS606::~SC18IS606()
 
 int SC18IS606::init( void )
 {
+    wait_transfer_completion    = NULL;
+    clear_interrupt();
+    
     return 0;   //  dummy
 }
 
@@ -44,6 +47,9 @@ int SC18IS606::transfer( int slave_select_num, char *send_data_ptr, int length )
     memcpy( p + 1, send_data_ptr, length );
     i2c.write( device_address, p, length + 1 );
     delete[]    p;
+    
+    if ( NULL != wait_transfer_completion )
+        (*wait_transfer_completion)();
 
     return 0;   //  dummy
 }
