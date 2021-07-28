@@ -144,7 +144,7 @@ public:
      *  @param slave_select_num SPI slave select number (0 ~ 2)
      *  @param send_data_ptr    Send_data_ptr
      *  @param length           Length of data array
-     *  @return                 dummy
+     *  @return                 I2C error state
      */
     int transfer( int slave_select_num, char *send_data_ptr, int length );
 
@@ -152,22 +152,28 @@ public:
      *
      *  @param receive_data_ptr Receive_data_ptr
      *  @param length           Length of data array
-     *  @return                 dummy
+     *  @return                 I2C error state
      */
     int read_buffer( char *receive_data_ptr, int length );
 
     /** Set congiguration
      *
      *  @param data     Donfig data byte
-     *  @return         dummy
+     *  @return         I2C error state
      */
     int     config( FunctionID fid, char data );
 
     /** Clear interrupt
      *
-     *  @return         dummy
+     *  @return         I2C error state
      */
     int     clear_interrupt( void );
+
+    /** Read version
+     *
+     *  @return         version info in string
+     */
+    char* read_version( void );
 
 private:
 
