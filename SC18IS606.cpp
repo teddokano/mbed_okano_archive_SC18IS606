@@ -96,7 +96,7 @@ int SC18IS606::clear_interrupt( void )
 char* SC18IS606::read_version( void )
 {
     static char s[ 16 ];
-    char        func_id = 0xFE;
+    char        func_id = Read_Version;
     int         err;
     
     err  = i2c.write( device_address, &func_id, sizeof( func_id ) );

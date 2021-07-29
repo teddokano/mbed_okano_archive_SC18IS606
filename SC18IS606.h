@@ -100,7 +100,8 @@ public:
         GPIO_Write              = 0xF4,
         GPIO_Read,
         GPIO_Enable,
-        GPIO_Configuration
+        GPIO_Configuration,
+        Read_Version            = 0xFE
     }
     FunctionID;
 
